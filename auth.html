@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0878df">
+  <title>Connexion | Pléiade Market</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="policy.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/pwa-icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script defer src="auth.js"></script>
+</head>
+<body class="portal-page">
+  <header class="portal-header">
+    <a class="brand" href="index.html"><img src="assets/pleiade-tech-logo.png" alt=""><span><strong>PLÉIADE</strong><small>MARKET</small></span></a>
+    <a href="index.html" class="portal-back">← Retour à la boutique</a>
+  </header>
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <p class="eyebrow">BIENVENUE CHEZ PLÉIADE MARKET</p>
+      <h1 id="authTitle">Connectez-vous</h1>
+      <p class="auth-intro">Accédez à votre compte client ou à votre espace de gestion sécurisé.</p>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="selected" id="loginTab">Connexion</button>
+        <button type="button" id="signupTab">Créer un compte client</button>
+      </div>
+      <form id="authForm">
+        <div id="signupFields" hidden>
+          <label>Nom complet<input name="fullName" autocomplete="name" maxlength="120" required></label>
+          <label>Téléphone<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        </div>
+        <label>Adresse e-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Mot de passe<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <label id="confirmPasswordField" hidden>Confirmer le mot de passe<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8"></label>
+        <label id="termsField" class="terms-row" hidden><input name="terms" type="checkbox"><span>J’accepte les <a href="conditions.html" target="_blank" rel="noopener">conditions d’utilisation</a> et reconnais la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+        <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Se connecter</button>
+      </form>
+      <p id="authMessage" class="portal-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,2 @@
+.policy-page{max-width:900px;margin:48px auto;padding:0 24px 60px}.policy-page h1{font:800 clamp(28px,5vw,42px) Manrope,sans-serif;letter-spacing:-1px;margin:0 0 15px}.policy-page h2{font:800 17px Manrope;margin:28px 0 7px}.policy-page p{font-size:13px;line-height:1.75;color:#526077}.policy-page .policy-warning{padding:13px 15px;border:1px solid #f1d89f;border-radius:9px;background:#fff8e9;color:#77530d;font-weight:700}
+@media(max-width:600px){.policy-page{margin:28px auto;padding:0 18px 45px}.policy-page p{font-size:12px}}

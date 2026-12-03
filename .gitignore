@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+supabase/.temp/
+supabase/.branches/
+_site/
+cahier_des_charges_pleiade_market.pdf
+.DS_Store
+Thumbs.db

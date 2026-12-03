@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0878df">
+  <title>Tableau de bord | Pléiade Market</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/pwa-icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body class="portal-page">
+  <header class="portal-header dashboard-header">
+    <a class="brand" href="index.html"><img src="assets/pleiade-tech-logo.png" alt=""><span><strong>PLÉIADE</strong><small>MARKET</small></span></a>
+    <div class="dashboard-user">
+      <span class="user-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+        <img id="userAvatar" alt="">
+      </span>
+      <span id="userLabel">Chargement du compte…</span>
+      <button id="profileSettings" class="icon-action header-settings" type="button" aria-label="Paramètres du profil" title="Paramètres du profil">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"></path></svg>
+      </button>
+      <button id="signOut" class="outline-button" type="button">Déconnexion</button>
+    </div>
+  </header>
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <p class="eyebrow" id="roleLabel">ESPACE SÉCURISÉ</p>
+      <nav id="dashboardNav" aria-label="Navigation du tableau de bord"></nav>
+      <a href="index.html" class="sidebar-link">← Voir la boutique</a>
+    </aside>
+    <main class="dashboard-main">
+      <div id="dashboardNotice" class="portal-message" role="status" aria-live="polite"></div>
+      <div id="dashboardContent"></div>
+    </main>
+  </div>
+</body>
+</html>

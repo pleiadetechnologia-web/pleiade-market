@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0878df">
+  <meta name="description" content="Pléiade Market — découvrez les produits des boutiques partenaires près de chez vous.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/pwa-icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <title>Pléiade Market | Pléiade Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="marketplace.css">
+</head>
+<body>
+  <div class="announcement">
+    <div class="announce-item"><span>🚚</span> Livraison selon votre boutique partenaire</div>
+    <div class="announce-item"><span>✦</span> Découvrez les offres de nos boutiques</div>
+    <a href="#produits">Explorer <span>→</span></a>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Pléiade Tech - accueil">
+      <img src="assets/pleiade-tech-logo.png" alt="Logo Pléiade Tech">
+      <span><strong>PLÉIADE</strong><small>MARKET</small></span>
+    </a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <nav class="main-nav" id="mainNav">
+      <a class="active" href="#accueil">Accueil</a>
+      <a href="#produits">Boutique</a>
+      <a href="#categories">Catégories <span class="chevron">⌄</span></a>
+      <a href="#apropos">À propos</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Rechercher">⌕</button>
+      <button class="icon-btn" id="favoritesToggle" aria-label="Favoris">♡</button>
+      <a class="icon-btn account" href="auth.html" aria-label="Compte client et espaces de gestion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></a>
+      <button class="icon-btn cart-trigger" id="cartToggle" aria-label="Panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="21" r="1"></circle><circle cx="18" cy="21" r="1"></circle></svg><b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <section class="home-carousel" id="homeCarousel" aria-label="À la une">
+    <article class="home-slide active" aria-hidden="false">
+      <div><p class="eyebrow">PLÉIADE MARKET · BOUTIQUES PARTENAIRES</p><h2>Les commerces près de vous,<br><span>réunis au même endroit.</span></h2><a href="#produits" class="btn btn-white">Explorer la boutique <span>→</span></a></div>
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&auto=format&fit=crop" alt="Collection de vêtements">
+    </article>
+    <article class="home-slide" aria-hidden="true">
+      <div><p class="eyebrow">NOUVEAUTÉS DES PARTENAIRES</p><h2>Découvrez les derniers<br><span>produits ajoutés.</span></h2><a href="#produits" class="btn btn-white">Voir les nouveautés <span>→</span></a></div>
+      <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=900&auto=format&fit=crop" alt="Produits électroniques">
+    </article>
+    <article class="home-slide" aria-hidden="true">
+      <div><p class="eyebrow">UNE COMMANDE, UNE BOUTIQUE</p><h2>Choisissez vos articles<br><span>et contactez le commerçant.</span></h2><a href="#apropos" class="btn btn-white">Comment ça marche <span>→</span></a></div>
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=900&auto=format&fit=crop" alt="Accessoires proposés en boutique">
+    </article>
+    <button class="carousel-arrow previous" type="button" aria-label="Diapositive précédente">‹</button>
+    <button class="carousel-arrow next" type="button" aria-label="Diapositive suivante">›</button>
+    <div class="carousel-dots" role="group" aria-label="Choisir une diapositive"></div>
+  </section>
+
+  <div class="search-panel" id="searchPanel">
+    <input id="searchInput" type="search" placeholder="Rechercher un produit, une boutique...">
+    <button id="searchClose" aria-label="Fermer">✕</button>
+  </div>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow">LA MARKETPLACE DES BOUTIQUES PARTENAIRES</p>
+        <h1>Découvrez. <span>Choisissez.</span><br>Commandez facilement.</h1>
+        <p class="hero-description">Retrouvez les produits de vos boutiques préférées au même endroit. Pléiade Market vous rapproche des commerçants et simplifie vos achats.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#produits">Découvrir les produits <span>→</span></a>
+          <a class="btn btn-light" href="#apropos">Comment ça marche</a>
+          <button class="btn btn-light install-app-button" id="installAppButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>
+            <span>Installer l’application</span>
+          </button>
+        </div>
+        <div class="social-proof">
+          <div class="community-avatars" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6ZM5 10v10h14V10M9 20v-6h6v6"></path></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6ZM5 10v10h14V10M9 20v-6h6v6"></path></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6ZM5 10v10h14V10M9 20v-6h6v6"></path></svg></span>
+          </div>
+          <span><strong>Nos boutiques partenaires</strong><small>Une communauté qui grandit</small></span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-orbit"></div>
+        <div class="hero-note">Le commerce<br><em>à votre portée</em> ✦</div>
+        <div class="hero-person-stage">
+          <img class="hero-person" src="assets/hero-founder.png" alt="Représentant de Pléiade Tech">
+        </div>
+        <div class="floating-card"><span class="float-icon">✦</span><div><strong>Un seul espace</strong><small>Plusieurs boutiques</small></div></div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Nos engagements">
+      <div class="benefit"><span class="benefit-icon">♧</span><div><strong>Boutiques partenaires</strong><small>Des commerçants référencés</small></div></div>
+      <div class="benefit"><span class="benefit-icon">◇</span><div><strong>Commande simple</strong><small>Un parcours facile et rapide</small></div></div>
+      <div class="benefit"><span class="benefit-icon">↻</span><div><strong>Suivi de commande</strong><small>Confirmation par la boutique</small></div></div>
+      <div class="benefit"><span class="benefit-icon">☏</span><div><strong>Assistance</strong><small>Nous sommes à votre écoute</small></div></div>
+    </section>
+
+    <section class="section categories-section" id="categories">
+      <div class="section-heading"><div><h2>Explorer par catégorie</h2><p>Trouvez exactement ce que vous cherchez</p></div><a href="#produits" class="text-link">Voir les catégories <span>→</span></a></div>
+      <div class="category-grid" id="categoryGrid"><p class="category-empty">Les catégories publiées par les boutiques apparaîtront ici.</p></div>
+    </section>
+
+    <section class="section products-section" id="produits">
+      <div class="section-heading"><div><h2>Produits à découvrir</h2><p>Une sélection proposée par nos boutiques partenaires</p></div><a href="#produits" class="text-link" id="allProducts">Voir tous les produits <span>→</span></a></div>
+      <div class="filter-row"><div class="filter-pills" id="filterPills"><button class="filter-pill selected" data-filter="Tous">Tous</button></div><span class="result-count" id="resultCount">0 produit affiché</span></div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>Aucun produit ne correspond à votre recherche.</p>
+    </section>
+
+    <section class="promo-banners">
+      <div class="promo promo-blue"><div><p class="eyebrow">OFFRES DES BOUTIQUES</p><h2>Les bonnes affaires<br><span>vous attendent</span></h2><p>Découvrez les promotions de nos partenaires.</p><a href="#produits" class="btn btn-white">Voir les offres →</a></div><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop" alt="Chaussure en promotion"></div>
+      <div class="promo promo-sand"><div><p class="eyebrow">NOUVEAUTÉS</p><h2>De nouveaux produits.<br><span>Un nouveau style.</span></h2><p>Explorez les derniers arrivages.</p><a href="#produits" class="btn btn-primary">Découvrir →</a></div><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop" alt="Sac à main"></div>
+    </section>
+
+    <section class="section about-strip" id="apropos"><div class="about-mark">P.</div><div><h2>Une plateforme, plusieurs boutiques.</h2><p>Pléiade Tech met en relation les clients et les commerces partenaires. Chaque boutique présente ses produits et reste responsable de la confirmation et du traitement de ses commandes.</p></div><a class="text-link" href="#contact">En savoir plus →</a></section>
+
+    <section class="section testimonials" id="avis">
+      <div class="section-heading">
+        <div><h2>Quelques boutiques partenaires</h2><p>Des commerçants qui rejoignent Pléiade Market</p></div>
+        <div class="partner-carousel-controls" aria-label="Commandes du carrousel">
+          <button type="button" id="partnerPrevious" aria-label="Boutique précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <button type="button" id="partnerNext" aria-label="Boutique suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        </div>
+      </div>
+      <div class="partner-viewport" id="partnerViewport" aria-label="Boutiques partenaires">
+        <div class="partner-carousel-track" id="partnerTrack" aria-live="polite"></div>
+      </div>
+      <div class="partner-carousel-dots" id="partnerDots" aria-label="Choisir une boutique"></div>
+      <p class="partner-status" id="partnerStatus" role="status" hidden></p>
+    </section>
+
+    <section class="newsletter" id="contact"><div class="newsletter-title"><span class="mail-icon">✉</span><div><h3>Restez informé avec Pléiade</h3><p>Recevez les nouveautés et les offres des boutiques partenaires.</p></div></div><form id="newsletterForm"><input type="email" name="email" placeholder="Votre adresse e-mail" required><label class="newsletter-consent"><input type="checkbox" name="consent" required><span>J’accepte de recevoir les actualités Pléiade Market.</span></label><button type="submit">S'inscrire <span>→</span></button></form></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="brand brand-footer" href="#accueil"><img src="assets/pleiade-tech-logo.png" alt=""><span><strong>PLÉIADE</strong><small>MARKET</small></span></a><p>Le commerce local, plus proche de vous.</p></div>
+      <div><h4>Liens rapides</h4><a href="#accueil">Accueil</a><a href="#produits">Boutique</a><a href="#categories">Catégories</a><a href="#apropos">À propos</a></div>
+      <div><h4>Service client</h4><a href="#contact">Centre d'aide</a><a href="#contact">Livraison</a><a href="#contact">Retours & remboursements</a><a href="#contact">Suivre une commande</a></div>
+      <div><h4>Suivez-nous</h4><div class="social-links"><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">♪</a></div><small class="footer-note">Les liens vers vos pages officielles sont à configurer.</small></div>
+      <div><h4>Paiement</h4><small class="footer-note">Aucun paiement en ligne n’est activé. Abonnement partenaire : 10 000 CDF / mois au +243 995 391 926.</small></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Pléiade Tech. Tous droits réservés.</span><span><a href="confidentialite.html">Confidentialité</a>　|　<a href="conditions.html">Conditions d'utilisation</a></span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Votre panier" aria-hidden="true">
+    <div class="drawer-head"><h2>Votre panier</h2><button id="cartClose" aria-label="Fermer">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="cart-empty">Votre panier est vide pour le moment.</p></div>
+    <div class="cart-total"><span>Total indicatif</span><strong id="cartTotal">0 CDF · 0 USD</strong></div>
+    <p class="cart-hint">La boutique partenaire devra confirmer votre commande avant qu'elle soit considérée comme achetée. Les articles en CDF et en USD sont envoyés dans des commandes séparées.</p>
+    <button class="btn btn-primary checkout-btn" id="checkoutBtn">Continuer la commande</button>
+  </aside>
+  <dialog class="checkout-dialog" id="checkoutDialog">
+    <form id="checkoutForm" method="dialog">
+      <button class="checkout-close" type="button" id="checkoutClose" aria-label="Fermer">×</button>
+      <p class="eyebrow">DEMANDE DE COMMANDE</p>
+      <h2>Vos coordonnées</h2>
+      <p class="checkout-description">Votre demande sera transmise à la boutique partenaire. Aucun paiement n’est effectué ici.</p>
+      <label>Nom complet<input name="customer_name" maxlength="120" autocomplete="name" required></label>
+      <label>Téléphone<input name="customer_phone" type="tel" maxlength="30" autocomplete="tel" required></label>
+      <label>Mode de réception<select name="delivery_method" required><option value="pickup">Je passe récupérer</option><option value="home">Livraison à domicile</option></select></label>
+      <label id="deliveryAddressField" hidden>Adresse de livraison<input name="delivery_address" maxlength="250"></label>
+      <label>Commentaire (facultatif)<textarea name="comment" maxlength="1000"></textarea></label>
+      <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+    </form>
+  </dialog>
+  <dialog class="checkout-dialog install-dialog" id="installHelpDialog">
+    <form method="dialog">
+      <button class="checkout-close" aria-label="Fermer">×</button>
+      <p class="eyebrow">INSTALLER PLÉIADE MARKET</p>
+      <h2>Ajouter l’application à votre appareil</h2>
+      <p class="install-instructions" id="installInstructions"></p>
+      <button class="btn btn-primary" type="submit">Compris</button>
+    </form>
+  </dialog>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+  <script>if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("service-worker.js").catch(error => console.error("Service worker registration failed", error));</script>
+</body>
+</html>
